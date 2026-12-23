@@ -14,30 +14,32 @@ If something isn't covered here, propose it and wait. Don't invent a new style.
 
 ## 2. COLOR
 
-Dark is the default and only theme for now. Add these to the Tailwind theme and use the names, never the hex values.
+Dark is the default and only theme for now. Names follow shadcn/ui, so its components pick up the brand without extra classes. `track`, `joint`, and `brand-bright` are Kyyros-only additions. Use the names, never the hex values.
 
 | Token | Value | Use |
 | --- | --- | --- |
 | `background` | `#111111` | Page and cards |
-| `surface-hover` | `#181818` | Card background on hover |
-| `line` | `#2C2C2C` | Grid lines |
+| `accent` | `#181818` | Hover background for cards, menu items, and quiet buttons. Not a bright color, despite the name |
+| `border` | `#2C2C2C` | Grid lines |
+| `primary-foreground` | `#EDEDED` | Text on `primary` |
+| `ring` | `#35B8A6` | Focus outlines. Same color as `brand-bright` |
 | `track` | `#4A4A4A` | The timeline line under a video |
 | `joint` | `#B8B8B8` | Crosses where grid lines meet |
 | `foreground` | `#EDEDED` | Titles, names, main text |
-| `muted` | `#A6A6A6` | Dates and supporting text |
-| `brand` | `#0B5852` | Logo tile and primary buttons |
+| `muted-foreground` | `#A6A6A6` | Dates and supporting text |
+| `primary` | `#0B5852` | Logo tile and primary buttons |
 | `brand-bright` | `#35B8A6` | Ticks, comment line, timestamp label, hover and focus outlines |
 
 **Rules**
 - `brand-bright` means a comment, or the thing you're pointing at. Never decoration.
-- Don't use `brand` for text or thin lines on `background`. The contrast is only 2.3:1.
-- Text on `brand` is `foreground`. Text on `brand-bright` is `background`.
-- `line` and `track` are too faint to be the only sign that something is a control.
+- Don't use `primary` for text or thin lines on `background`. The contrast is only 2.3:1.
+- Text on `primary` is `primary-foreground`. Text on `brand-bright` is `background`.
+- `border` and `track` are too faint to be the only sign that something is a control.
 
 **Contrast (all pass WCAG AA for text)**
 - `foreground` on `background`: 16.1:1
-- `muted` on `background`: 7.8:1
-- `foreground` on `brand`: 7.1:1
+- `muted-foreground` on `background`: 7.8:1
+- `foreground` on `primary`: 7.1:1
 - `background` on `brand-bright`: 7.7:1
 
 ## 3. TYPE
@@ -73,10 +75,10 @@ Two families, both from `next/font/google`:
 
 ## 5. GRID
 
-- Grid lines are 1px in `line`. Cells share one line, so lines never double up.
+- Grid lines are 1px in `border`. Cells share one line, so lines never double up.
 - Three equal columns on desktop. The headline takes one column and the lead video takes two, so vertical lines run straight down the page.
 - Columns: 1 on phones, 2 on tablets, 3 on desktop.
-- The page has a 1px `line` on its left and right edges, so edge cards can show a full outline.
+- The page has a 1px `border` on its left and right edges, so edge cards can show a full outline.
 - Card padding: `24px 24px 32px`. On phones: `16px 16px 24px`.
 
 **Crosses**
@@ -115,21 +117,27 @@ The whole card is one link. Don't put the avatar beside the title. That is YouTu
 - No photo: show an angular two-tone pattern chosen from the user's ID, so it's the same everywhere. Use `brand-bright`, `#D6D6D6`, or `#8F8F8F` on `#333333`.
 
 ### Buttons
-- Primary: `brand` background, `foreground` text, bold.
+- Primary: `primary` background, `foreground` text, bold.
 - Secondary: no background, `foreground` text, semibold.
 - In the header, buttons fill the full 64px height.
 
 ### Header
-- 64px tall, with the logo in a 64px `brand` tile at the left edge.
+- 64px tall, with the logo in a 64px `primary` tile at the left edge.
+
+### shadcn/ui or custom
+- **Use shadcn** for standard controls: button, input, textarea, dialog, dropdown menu, tooltip, tabs, form, and toast. Restyle through the theme first, then by editing the file in `components/ui/`. Don't override styles at each place it's used.
+- **Build custom** for anything that carries the Kyyros idea: video card, timeline, ticks, featured comment, grid and crosses, and the pattern avatar. Don't build these from shadcn's Card.
+- Keep shadcn's keyboard and screen reader behavior when restyling.
+- Remove shadcn defaults that break this file: rounded corners, shadows, and zoom animations.
 
 ## 7. STATES
 
 | State | Look |
 | --- | --- |
-| Card hover | 1px `brand-bright` outline on the grid lines, `surface-hover` background, featured comment appears |
+| Card hover | 1px `brand-bright` outline on the grid lines, `accent` background, featured comment appears |
 | Card keyboard focus | Same as hover, with a 2px outline |
-| Other focus | 2px `brand-bright` outline. On a `brand` button, use `foreground` |
-| End of feed | One `muted` line of text in the last grid cell |
+| Other focus | 2px `brand-bright` outline. On a `primary` button, use `foreground` |
+| End of feed | One `muted-foreground` line of text in the last grid cell |
 
 - Use `outline`, not `border`, for hover and focus, so nothing shifts.
 - Hover changes are instant or under 150ms. No bouncing, scaling, or fade-up entrances.
@@ -151,7 +159,7 @@ Ask before building any of these:
 
 - Watch page layout, player controls, and comment list
 - Upload, login, and signup pages
-- Form fields. The border needs at least 3:1 contrast, so `line` is too faint. Suggested: `#767676`
+- Form fields. The border needs at least 3:1 contrast, so `border` is too faint. Suggested: `#767676`
 - Error and success colors
 - Loading and empty states
 - Showing the full "Kyyros" name in the header
